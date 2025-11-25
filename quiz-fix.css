@@ -1,0 +1,100 @@
+/* CSS for Quiz Answer Options - Add to styles.css */
+
+/* Question styling */
+.question-type {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--color-surface);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.question-text {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.answers-container {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+/* Quiz answer options - QUAN TRỌNG! */
+.answer-option {
+    padding: var(--spacing-lg);
+    background: var(--color-surface);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--border-radius-md);
+    color: var(--color-text-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-size: var(--font-size-lg);
+}
+
+.answer-option:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-primary);
+    transform: translateX(5px);
+}
+
+.answer-option.selected {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 0 20px rgba(120, 80, 250, 0.4);
+}
+
+/* Feedback styling */
+.question-feedback {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.question-feedback.correct {
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+}
+
+.question-feedback.incorrect {
+    background: var(--color-error-bg);
+    border: 1px solid var(--color-error);
+}
+
+/* Quiz actions */
+.quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+/* Button variants */
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-surface-hover);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: white;
+}
+
+.btn-success:hover {
+    background: hsl(140, 70%, 45%);
+}

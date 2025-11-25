@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Ứng dụng học Tiếng Anh B1 với AI - Học từ vựng, luyện phát âm, flashcard và theo dõi tiến độ">
+    <meta name="keywords" content="học tiếng anh, B1, từ vựng, phát âm, AI, flashcard, quiz">
+    <meta name="author" content="English B1 Learning App">
+    <title>Học Tiếng Anh B1 | AI Learning App</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="quiz-fix.css">
+</head>
+
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <h1 class="logo-text">English B1</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-page="home">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">Trang chủ</span>
+                    </button>
+                    <button class="nav-btn" data-page="learn">
+                        <span class="nav-icon">📖</span>
+                        <span class="nav-text">Học từ vựng</span>
+                    </button>
+                    <button class="nav-btn" data-page="flashcard">
+                        <span class="nav-icon">🎴</span>
+                        <span class="nav-text">Flashcards</span>
+                    </button>
+                    <button class="nav-btn" data-page="quiz">
+                        <span class="nav-icon">✍️</span>
+                        <span class="nav-text">Kiểm tra</span>
+                    </button>
+                    <button class="nav-btn" data-page="progress">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Tiến độ</span>
+                    </button>
+                    <button class="nav-btn" data-page="reading">
+                        <span class="nav-icon">📰</span>
+                        <span class="nav-text">Đọc hiểu</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home-page" class="page active">
+                <div class="welcome-section">
+                    <h2 class="welcome-title">Chào mừng đến với English B1! 🎉</h2>
+                    <p class="welcome-subtitle">Học Tiếng Anh B1 một cách thông minh với AI</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-value" id="total-words">0</div>
+                        <div class="stat-label">Từ đã học</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-value" id="streak-days">0</div>
+                        <div class="stat-label">Ngày liên tiếp</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="accuracy-rate">0%</div>
+                        <div class="stat-label">Độ chính xác</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value" id="today-words">0</div>
+                        <div class="stat-label">Từ hôm nay</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3 class="section-title">Hành động nhanh</h3>
+                    <div class="action-grid">
+                        <button class="action-card" data-action="learn">
+                            <span class="action-icon">📖</span>
+                            <span class="action-title">Học 10 từ mới</span>
+                            <span class="action-desc">Bắt đầu bài học hôm nay</span>
+                        </button>
+                        <button class="action-card" data-action="flashcard">
+                            <span class="action-icon">🎴</span>
+                            <span class="action-title">Ôn tập Flashcard</span>
+                            <span class="action-desc">Xem lại từ đã học</span>
+                        </button>
+                        <button class="action-card" data-action="quiz">
+                            <span class="action-icon">✍️</span>
+                            <span class="action-title">Làm bài kiểm tra</span>
+                            <span class="action-desc">Kiểm tra kiến thức</span>
+                        </button>
+                        <button class="action-card" data-action="reading">
+                            <span class="action-icon">📰</span>
+                            <span class="action-title">Luyện đọc hiểu</span>
+                            <span class="action-desc">Đọc bài văn B1</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn Page -->
+            <div id="learn-page" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Học từ vựng mới</h2>
+                    <p class="page-subtitle">10 từ mới hôm nay</p>
+                </div>
+
+                <div class="topic-selector">
+                    <label for="topic-select" class="topic-label">Chọn chủ đề:</label>
+                    <select id="topic-select" class="topic-dropdown">
+                        <option value="all">Tất cả chủ đề</option>
+                        <option value="family">Gia đình</option>
+                        <option value="work">Công việc</option>
+                        <option value="travel">Du lịch</option>
+                        <option value="health">Sức khỏe</option>
+                        <option value="education">Giáo dục</option>
+                        <option value="food">Ẩm thực</option>
+                        <option value="technology">Công nghệ</option>
+                        <option value="environment">Môi trường</option>
+                    </select>
+                </div>
+
+                <div class="word-card-container">
+                    <div class="word-card">
+                        <div class="word-header">
+                            <div class="word-number">Từ <span id="current-word-num">1</span>/10</div>
+                            <button class="favorite-btn" id="favorite-btn" title="Yêu thích">
+                                <span class="favorite-icon">☆</span>
+                            </button>
+                        </div>
+
+                        <div class="word-main">
+                            <h3 class="word-english" id="word-english">Loading...</h3>
+                            <div class="word-phonetic" id="word-phonetic">/.../</div>
+                            <button class="audio-btn" id="listen-btn">
+                                <span class="audio-icon">🔊</span>
+                                <span class="audio-text">Nghe phát âm</span>
+                            </button>
+                        </div>
+
+                        <div class="word-meaning">
+                            <div class="meaning-label">Nghĩa tiếng Việt:</div>
+                            <p class="meaning-text" id="word-meaning">...</p>
+                        </div>
+
+                        <div class="word-example">
+                            <div class="example-label">Ví dụ:</div>
+                            <p class="example-text" id="word-example">...</p>
+                            <p class="example-translation" id="example-translation">...</p>
+                        </div>
+
+                        <div class="pronunciation-practice">
+                            <h4 class="practice-title">Luyện phát âm</h4>
+                            <button class="mic-btn" id="practice-btn">
+                                <span class="mic-icon">🎤</span>
+                                <span class="mic-text">Nhấn để ghi âm</span>
+                            </button>
+                            <div class="practice-feedback" id="practice-feedback"></div>
+                        </div>
+
+                        <div class="word-actions">
+                            <button class="btn btn-secondary" id="prev-word-btn">
+                                <span>← Từ trước</span>
+                            </button>
+                            <button class="btn btn-primary" id="mark-learned-btn">
+                                <span>✓ Đã nhớ</span>
+                            </button>
+                            <button class="btn btn-secondary" id="next-word-btn">
+                                <span>Từ sau →</span>
+                            </button>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="learn-progress" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcard Page -->
+            <div id="flashcard-page" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Flashcards</h2>
+                    <p class="page-subtitle">Ôn tập từ vựng đã học</p>
+                </div>
+
+                <div class="flashcard-filters">
+                    <button class="filter-btn active" data-filter="all">Tất cả</button>
+                    <button class="filter-btn" data-filter="today">Hôm nay</button>
+                    <button class="filter-btn" data-filter="week">Tuần này</button>
+                    <button class="filter-btn" data-filter="favorite">Yêu thích</button>
+                </div>
+
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-hint">Nhấn để xem nghĩa</div>
+                                <div class="card-word" id="flashcard-word">Click "Bắt đầu"</div>
+                                <div class="card-phonetic" id="flashcard-phonetic"></div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-meaning" id="flashcard-meaning">...</div>
+                                <div class="card-example" id="flashcard-example">...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-controls">
+                        <button class="control-btn control-hard" id="hard-btn">
+                            <span>👎</span>
+                            <span>Học lại</span>
+                        </button>
+                        <button class="control-btn control-play" id="flashcard-audio">
+                            <span>🔊</span>
+                            <span>Nghe</span>
+                        </button>
+                        <button class="control-btn control-easy" id="easy-btn">
+                            <span>👍</span>
+                            <span>Đã thuộc</span>
+                        </button>
+                    </div>
+
+                    <div class="flashcard-nav">
+                        <button class="nav-btn-small" id="flashcard-prev">←</button>
+                        <span class="flashcard-counter" id="flashcard-counter">0 / 0</span>
+                        <button class="nav-btn-small" id="flashcard-next">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Page -->
+            <div id="quiz-page" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Kiểm tra kiến thức</h2>
+                    <p class="page-subtitle">Làm bài quiz để kiểm tra từ vựng</p>
+                </div>
+
+                <div class="quiz-setup" id="quiz-setup">
+                    <div class="setup-card">
+                        <h3 class="setup-title">Cài đặt bài kiểm tra</h3>
+
+                        <div class="setup-option">
+                            <label for="quiz-count">Số câu hỏi:</label>
+                            <select id="quiz-count" class="setup-select">
+                                <option value="5">5 câu</option>
+                                <option value="10" selected>10 câu</option>
+                                <option value="15">15 câu</option>
+                                <option value="20">20 câu</option>
+                            </select>
+                        </div>
+
+                        <div class="setup-option">
+                            <label for="quiz-type">Loại câu hỏi:</label>
+                            <select id="quiz-type" class="setup-select">
+                                <option value="mixed" selected>Tất cả</option>
+                                <option value="multiple-choice">Trắc nghiệm</option>
+                                <option value="fill-blank">Điền từ</option>
+                                <option value="listening">Nghe</option>
+                            </select>
+                        </div>
+
+                        <div class="setup-option">
+                            <label for="quiz-topic">Chủ đề:</label>
+                            <select id="quiz-topic" class="setup-select">
+                                <option value="all" selected>Tất cả</option>
+                                <option value="family">Gia đình</option>
+                                <option value="work">Công việc</option>
+                                <option value="travel">Du lịch</option>
+                                <option value="health">Sức khỏe</option>
+                                <option value="education">Giáo dục</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary btn-large" id="start-quiz-btn">Bắt đầu kiểm tra</button>
+                    </div>
+                </div>
+
+                <div class="quiz-container hidden" id="quiz-container">
+                    <div class="quiz-header">
+                        <div class="quiz-progress-info">
+                            <span>Câu <span id="current-question">1</span>/<span id="total-questions">10</span></span>
+                        </div>
+                        <div class="quiz-score">
+                            <span>Điểm: <span id="quiz-score">0</span></span>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-type" id="question-type">Trắc nghiệm</div>
+                        <h3 class="question-text" id="question-text">Loading...</h3>
+
+                        <div class="answers-container" id="answers-container">
+                            <!-- Answers will be dynamically inserted -->
+                        </div>
+
+                        <div class="question-feedback hidden" id="question-feedback">
+                            <div class="feedback-content"></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="btn btn-secondary" id="quiz-prev-btn" disabled>← Câu trước</button>
+                        <button class="btn btn-primary" id="quiz-next-btn">Câu sau →</button>
+                        <button class="btn btn-success hidden" id="quiz-finish-btn">Hoàn thành</button>
+                    </div>
+                </div>
+
+                <div class="quiz-results hidden" id="quiz-results">
+                    <div class="results-card">
+                        <div class="results-icon">🎉</div>
+                        <h3 class="results-title">Kết quả kiểm tra</h3>
+                        <div class="results-score">
+                            <span class="score-big" id="final-score">0</span>
+                            <span class="score-total">/10</span>
+                        </div>
+                        <div class="results-percentage" id="results-percentage">0%</div>
+
+                        <div class="results-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">✅</span>
+                                <span class="detail-text">Đúng: <strong id="correct-count">0</strong></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">❌</span>
+                                <span class="detail-text">Sai: <strong id="incorrect-count">0</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="results-actions">
+                            <button class="btn btn-secondary" id="review-btn">Xem lại đáp án</button>
+                            <button class="btn btn-primary" id="new-quiz-btn">Làm bài mới</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div id="progress-page" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Tiến độ học tập</h2>
+                    <p class="page-subtitle">Theo dõi quá trình học của bạn</p>
+                </div>
+
+                <div class="progress-stats">
+                    <div class="progress-stat-card">
+                        <div class="stat-icon-large">📚</div>
+                        <div class="stat-value-large" id="progress-total-words">0</div>
+                        <div class="stat-label-large">Tổng từ đã học</div>
+                    </div>
+                    <div class="progress-stat-card">
+                        <div class="stat-icon-large">🔥</div>
+                        <div class="stat-value-large" id="progress-streak">0</div>
+                        <div class="stat-label-large">Ngày liên tiếp</div>
+                    </div>
+                    <div class="progress-stat-card">
+                        <div class="stat-icon-large">🎯</div>
+                        <div class="stat-value-large" id="progress-accuracy">0%</div>
+                        <div class="stat-label-large">Độ chính xác</div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h3 class="section-title">🏆 Thành tích</h3>
+                    <div class="achievements-grid" id="achievements-grid">
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">🔥</div>
+                            <div class="badge-title">7 ngày liên tiếp</div>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">💯</div>
+                            <div class="badge-title">100 từ</div>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">⭐</div>
+                            <div class="badge-title">Quiz hoàn hảo</div>
+                        </div>
+                        <div class="achievement-badge locked">
+                            <div class="badge-icon">📖</div>
+                            <div class="badge-title">Học 30 ngày</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3 class="chart-title">Từ học theo tuần</h3>
+                        <canvas id="weekly-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="chart-title">Từ theo chủ đề</h3>
+                        <canvas id="topic-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-management">
+                    <h3 class="section-title">Quản lý dữ liệu</h3>
+                    <div class="data-actions">
+                        <button class="btn btn-secondary" id="export-data-btn">
+                            <span>📥 Xuất dữ liệu</span>
+                        </button>
+                        <button class="btn btn-secondary" id="import-data-btn">
+                            <span>📤 Nhập dữ liệu</span>
+                        </button>
+                        <button class="btn btn-danger" id="reset-data-btn">
+                            <span>🗑️ Xóa tất cả</span>
+                        </button>
+                    </div>
+                    <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Reading Page -->
+            <div id="reading-page" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Luyện đọc hiểu</h2>
+                    <p class="page-subtitle">Đọc bài văn B1 và trả lời câu hỏi</p>
+                </div>
+
+                <div class="reading-selector">
+                    <label for="reading-level">Độ khó:</label>
+                    <select id="reading-level" class="setup-select">
+                        <option value="easy">Dễ</option>
+                        <option value="medium" selected>Trung bình</option>
+                        <option value="hard">Khó</option>
+                    </select>
+                </div>
+
+                <div class="reading-container">
+                    <div class="reading-text" id="reading-text">
+                        <!-- Reading content will be dynamically inserted -->
+                        <p>Chọn độ khó và bài đọc sẽ xuất hiện ở đây...</p>
+                    </div>
+                </div>
+
+                <div class="reading-questions" id="reading-questions">
+                    <!-- Questions will be dynamically inserted -->
+                </div>
+
+                <div class="dictionary-tooltip hidden" id="dictionary-tooltip">
+                    <div class="tooltip-word"></div>
+                    <div class="tooltip-phonetic"></div>
+                    <div class="tooltip-meaning"></div>
+                    <button class="tooltip-audio">🔊</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 English B1 Learning App | Made with ❤️ and AI</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Modules -->
+    <script src="vocabulary.js"></script>
+    <script src="speech.js"></script>
+    <script src="flashcard.js"></script>
+    <script src="quiz.js"></script>
+    <script src="progress.js"></script>
+    <script src="reading.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
